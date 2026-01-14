@@ -21,8 +21,6 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({ task, onClose }) => {
   const [editingTitle, setEditingTitle] = useState(false);
   const [title, setTitle] = useState(task.title);
 
-  const project = projects.find(p => p.id === task.projectId);
-
   const handleAddNote = () => {
     if (noteText.trim()) {
       addNoteToTask(task.id, noteText.trim(), teamMembers[0].id);

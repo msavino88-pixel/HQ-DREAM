@@ -8,14 +8,12 @@ interface TaskItemProps {
 }
 
 const TaskItem: React.FC<TaskItemProps> = ({ task }) => {
-  const { toggleTask, teamMembers, projects } = useApp();
+  const { toggleTask, teamMembers } = useApp();
   const [showDetails, setShowDetails] = useState(false);
 
   const assignedMembers = teamMembers.filter(member =>
     task.assignedTo.includes(member.id)
   );
-
-  const project = projects.find(p => p.id === task.projectId);
 
   const handleToggle = (e: React.MouseEvent) => {
     e.stopPropagation();
