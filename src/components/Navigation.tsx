@@ -9,6 +9,7 @@ const Navigation: React.FC = () => {
     { mode: 'daily', label: 'Daily' },
     { mode: 'project', label: 'Projects' },
     { mode: 'person', label: 'People' },
+    { mode: 'autoListing', label: 'Auto Listing' },
   ];
 
   return (

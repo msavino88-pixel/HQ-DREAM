@@ -30,4 +30,21 @@ export interface Task {
   updatedAt: number;
 }
 
-export type ViewMode = 'daily' | 'project' | 'person';
+export type ViewMode = 'daily' | 'project' | 'person' | 'autoListing';
+
+export interface CarListing {
+  title: string;
+  brand: string;
+  model: string;
+  price: string;
+  year: string;
+  mileage: string;
+  fuelType: string;
+  transmission: string;
+  power: string;
+  color: string;
+  description: string;
+  images: string[];
+  location: string;
+  sourceUrl: string;
+}
