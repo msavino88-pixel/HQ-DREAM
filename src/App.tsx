@@ -4,6 +4,7 @@ import Navigation from './components/Navigation';
 import DailyView from './components/DailyView';
 import ProjectView from './components/ProjectView';
 import PersonView from './components/PersonView';
+import OrganigrammaView from './components/OrganigrammaView';
 import './App.css';
 
 const AppContent: React.FC = () => {
@@ -16,6 +17,7 @@ const AppContent: React.FC = () => {
         {viewMode === 'daily' && <DailyView />}
         {viewMode === 'project' && <ProjectView />}
         {viewMode === 'person' && <PersonView />}
+        {viewMode === 'organigramma' && <OrganigrammaView />}
       </main>
     </div>
   );

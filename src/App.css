@@ -573,6 +573,180 @@
   color: #999;
 }
 
+/* Organigramma View */
+.organigramma-view {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.org-chart-wrapper {
+  background: white;
+  border-radius: 12px;
+  padding: 3rem 2rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  overflow-x: auto;
+}
+
+.tree,
+.tree ul {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  padding-top: 2rem;
+  position: relative;
+}
+
+.tree {
+  padding-top: 0;
+}
+
+.tree li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  padding: 2rem 1rem 0 1rem;
+}
+
+.tree li::before,
+.tree li::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 50%;
+  width: 50%;
+  height: 2rem;
+  border-top: 2px solid #d8d8d8;
+}
+
+.tree li::after {
+  right: auto;
+  left: 50%;
+  border-left: 2px solid #d8d8d8;
+}
+
+.tree li:only-child::before,
+.tree li:only-child::after {
+  display: none;
+}
+
+.tree li:only-child {
+  padding-top: 0;
+}
+
+.tree li:first-child::before,
+.tree li:last-child::after {
+  border: 0 none;
+}
+
+.tree li:last-child::before {
+  border-right: 2px solid #d8d8d8;
+  border-radius: 0 6px 0 0;
+}
+
+.tree li:first-child::after {
+  border-radius: 6px 0 0 0;
+}
+
+.tree ul::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0;
+  height: 2rem;
+  border-left: 2px solid #d8d8d8;
+}
+
+.tree > li::before,
+.tree > li::after,
+.tree > li {
+  border: 0 none;
+}
+
+.org-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 0.9rem 1.25rem;
+  min-width: 140px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  white-space: nowrap;
+}
+
+.org-node-root {
+  background-color: #2c2c2c;
+  border-color: #2c2c2c;
+}
+
+.org-node-root .org-node-title {
+  color: white;
+}
+
+.org-node-root .org-node-subtitle {
+  color: #ccc;
+}
+
+.org-node-project {
+  border-top: 4px solid #4A90E2;
+}
+
+.org-node-person {
+  flex-direction: row;
+  text-align: left;
+  min-width: 160px;
+}
+
+.org-node-person-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.org-node-title {
+  font-weight: 600;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+.org-node-subtitle {
+  font-size: 0.8rem;
+  color: #999;
+}
+
+.org-idle-members {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.org-idle-members h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.org-idle-members-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.org-idle-member {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: #666;
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .navigation {

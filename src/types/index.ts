@@ -30,4 +30,4 @@ export interface Task {
   updatedAt: number;
 }
 
-export type ViewMode = 'daily' | 'project' | 'person';
+export type ViewMode = 'daily' | 'project' | 'person' | 'organigramma';
