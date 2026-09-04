@@ -588,17 +588,21 @@
   overflow-x: auto;
 }
 
-.tree,
+.tree {
+  display: table;
+  margin: 0 auto;
+  list-style: none;
+  padding: 0;
+  position: relative;
+}
+
 .tree ul {
   display: flex;
   justify-content: center;
   list-style: none;
-  padding-top: 2rem;
+  margin: 0;
+  padding: 2rem 0 0 0;
   position: relative;
-}
-
-.tree {
-  padding-top: 0;
 }
 
 .tree li {
