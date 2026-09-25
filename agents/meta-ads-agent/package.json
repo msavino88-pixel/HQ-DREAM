@@ -1,0 +1,30 @@
+{
+  "name": "meta-ads-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Agente AI per Meta Ads: daily brief, rilevamento sprechi/fatica/vincenti e azioni con approvazione via Telegram",
+  "scripts": {
+    "brief": "tsx src/cli.ts brief",
+    "demo": "tsx src/cli.ts brief --demo",
+    "pending": "tsx src/cli.ts pending",
+    "approve": "tsx src/cli.ts approve",
+    "reject": "tsx src/cli.ts reject",
+    "bot": "tsx src/cli.ts bot",
+    "start": "tsx src/cli.ts run",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.128.0",
+    "dotenv": "^18.0.3",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
