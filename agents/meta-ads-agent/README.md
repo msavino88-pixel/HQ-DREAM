@@ -34,6 +34,22 @@ npm run pending                      # azioni in attesa
 npm run approve -- <id>              # approva da terminale (simulato)
 ```
 
+## Clienti (multi-account)
+
+Ogni cliente ha la sua cartella in `clients/<nome>/`:
+- `.env`: il token e l'ad account del cliente, la chat Telegram, il CPA obiettivo e le conversioni;
+- `context.md`: il "mini Brain", cioè le regole di business che l'AI rispetta.
+
+Le chiavi comuni (Anthropic, bot Telegram) possono stare nel `.env` principale. Aggiungi `--client <nome>` a qualsiasi comando: i dati finiscono in `data/<nome>/`.
+
+```bash
+npm run demo -- --client blumm --no-ai         # demo Blumm
+npm run conversioni -- --client blumm          # quali eventi registra l'account
+npm start -- --client blumm                    # bot + brief quotidiano per Blumm
+```
+
+Per un nuovo cliente: copia `clients/blumm/` in `clients/<nuovo>/` e modifica i due file.
+
 ## Setup con dati reali
 
 1. **Chiave Claude**: crea una API key su console.anthropic.com → `ANTHROPIC_API_KEY`.
@@ -45,7 +61,7 @@ npm run approve -- <id>              # approva da terminale (simulato)
    - ID account (Gestione inserzioni, `act_…`) → `META_AD_ACCOUNT_ID`.
    - Per provare al volo va bene anche un token utente dal Graph API Explorer, ma scade in circa un'ora.
 3. **Telegram**: scrivi a @BotFather → `/newbot` → `TELEGRAM_BOT_TOKEN`. Poi manda `/start` al tuo bot e lancia `npm run bot -- --whoami` per leggere il `TELEGRAM_CHAT_ID`.
-4. **Regole**: imposta `TARGET_CPA` e `CONVERSION_ACTIONS` (quali eventi contano come conversione). Copia `context.example.md` in `context.md` e descrivi il business.
+4. **Regole**: imposta `TARGET_CPA` e `CONVERSION_ACTIONS`. Per vedere quali eventi esistono nell'account usa `npm run conversioni`. I diversi nomi dello stesso lead vengono contati una volta sola; lead e conversazioni WhatsApp invece si sommano. Descrivi il business in `context.md` (per un cliente: `clients/<nome>/context.md`).
 5. Copia `.env.example` in `.env` e compila.
 
 ```bash

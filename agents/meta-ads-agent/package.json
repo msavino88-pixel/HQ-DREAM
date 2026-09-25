@@ -12,7 +12,8 @@
     "reject": "tsx src/cli.ts reject",
     "bot": "tsx src/cli.ts bot",
     "start": "tsx src/cli.ts run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "conversioni": "tsx src/cli.ts conversioni"
   },
   "engines": {
     "node": ">=20"

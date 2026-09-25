@@ -1,6 +1,19 @@
 import dotenv from "dotenv";
 import fs from "node:fs";
 
+/** Cliente attivo: `--client blumm` oppure CLIENT=blumm. Legge clients/<nome>/.env e context.md. */
+function clientName(): string {
+  const i = process.argv.indexOf("--client");
+  return (i >= 0 ? process.argv[i + 1] : process.env.CLIENT ?? "").trim().toLowerCase();
+}
+const client = clientName();
+const clientDir = client ? `clients/${client}` : "";
+if (clientDir && !fs.existsSync(clientDir)) {
+  console.error(`❌ Cliente "${client}" non trovato: manca la cartella ${clientDir}`);
+  process.exit(1);
+}
+// Le variabili del cliente vincono su quelle generali del .env principale.
+if (clientDir) dotenv.config({ path: `${clientDir}/.env`, quiet: true });
 dotenv.config({ quiet: true });
 
 function num(name: string, fallback: number): number {
@@ -14,7 +27,8 @@ function num(name: string, fallback: number): number {
 function readContext(): string {
   const parts: string[] = [];
   if (process.env.BUSINESS_CONTEXT) parts.push(process.env.BUSINESS_CONTEXT);
-  if (fs.existsSync("context.md")) parts.push(fs.readFileSync("context.md", "utf8"));
+  const file = clientDir ? `${clientDir}/context.md` : "context.md";
+  if (fs.existsSync(file)) parts.push(fs.readFileSync(file, "utf8"));
   return parts.join("\n\n").trim();
 }
 
@@ -47,7 +61,8 @@ export const config = {
   liveActions: process.env.LIVE_ACTIONS === "true",
   briefHour: num("BRIEF_HOUR", 7),
   businessContext: readContext(),
-  dataDir: "data",
+  client: client || "default",
+  dataDir: client ? `data/${client}` : "data",
 };
 
 export type Config = typeof config;

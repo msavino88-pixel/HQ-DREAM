@@ -34,7 +34,7 @@ function base(): string {
 function ensureCredentials() {
   if (!config.meta.token || !config.meta.accountId) {
     throw new MetaApiError(
-      "Mancano META_ACCESS_TOKEN o META_AD_ACCOUNT_ID nel file .env (oppure usa --demo).",
+      `Mancano META_ACCESS_TOKEN o META_AD_ACCOUNT_ID (${config.client === "default" ? ".env" : `clients/${config.client}/.env`}), oppure usa --demo.`,
     );
   }
 }
@@ -71,14 +71,26 @@ async function getAll<T>(path: string, params: Json): Promise<T[]> {
   return out;
 }
 
+/** Nomi diversi con cui Meta riporta lo STESSO lead: fra questi si prende il massimo, non la somma. */
+const LEAD_ALIASES = new Set([
+  "lead",
+  "offsite_conversion.fb_pixel_lead",
+  "onsite_conversion.lead_grouped",
+  "onsite_web_lead",
+  "offsite_complete_registration_add_meta_leads",
+]);
+
 function conversionsOf(row: InsightRow): number {
   const wanted = new Set(config.rules.conversionActions);
-  // Meta spesso riporta lo stesso lead con più action_type: prendiamo il massimo, non la somma.
-  let best = 0;
+  let leads = 0;
+  let others = 0; // es. conversazioni WhatsApp, prenotazioni: contatti distinti, si sommano
   for (const a of row.actions ?? []) {
-    if (wanted.has(a.action_type)) best = Math.max(best, Number(a.value) || 0);
+    if (!wanted.has(a.action_type)) continue;
+    const v = Number(a.value) || 0;
+    if (LEAD_ALIASES.has(a.action_type)) leads = Math.max(leads, v);
+    else others += v;
   }
-  return best;
+  return leads + others;
 }
 
 function toStats(row: InsightRow): AdStats {
@@ -169,6 +181,19 @@ export async function fetchSnapshot(): Promise<Snapshot> {
     activeAdIds: active,
     demo: false,
   };
+}
+
+/** Tutti gli action_type registrati dall'account: serve a scegliere CONVERSION_ACTIONS. */
+export async function listActionTypes(): Promise<{ type: string; count: number }[]> {
+  ensureCredentials();
+  const rows = await getAll<InsightRow>(`${config.meta.accountId}/insights`, {
+    level: "account",
+    fields: "actions",
+    date_preset: "last_30d",
+  });
+  const totals = new Map<string, number>();
+  for (const r of rows) for (const a of r.actions ?? []) totals.set(a.action_type, (totals.get(a.action_type) ?? 0) + Number(a.value));
+  return [...totals].map(([type, count]) => ({ type, count })).sort((a, b) => b.count - a.count);
 }
 
 // ─── Scrittura (usata solo dopo approvazione, vedi actions.ts) ───

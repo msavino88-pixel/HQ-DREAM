@@ -4,13 +4,15 @@ import { writeBrief } from "./brief.js";
 import { config } from "./config.js";
 import { isoDay } from "./dates.js";
 import { demoSnapshot } from "./demo.js";
-import { fetchSnapshot } from "./meta.js";
+import { fetchSnapshot, listActionTypes } from "./meta.js";
 import { actionMessage, esc, recommendedActions, toMarkdown, toTelegram } from "./render.js";
 import { addProposals, pendingProposals, saveBriefFile } from "./store.js";
 import { answerCallback, clearButtons, getUpdates, sendMessage, telegramEnabled } from "./telegram.js";
 
 const args = process.argv.slice(2);
-const cmd = args[0] ?? "help";
+// Argomenti posizionali (esclusi i flag e il valore di --client)
+const positional = args.filter((a, i) => !a.startsWith("--") && args[i - 1] !== "--client");
+const cmd = positional[0] ?? "help";
 const flag = (f: string) => args.includes(f);
 const demo = flag("--demo");
 const VERIFY_AFTER_MS = 60 * 60 * 1000;
@@ -116,7 +118,7 @@ async function main() {
       return runBrief({ demo, ai: !flag("--no-ai"), send: !flag("--no-send") });
     case "approve":
     case "reject":
-      for (const id of args.slice(1).filter((a) => !a.startsWith("--"))) {
+      for (const id of positional.slice(1)) {
         const r = cmd === "approve" ? await executeProposal(id) : rejectProposal(id);
         console.log(r.message);
       }
@@ -127,6 +129,14 @@ async function main() {
       for (const p of list) console.log(`${p.action.id}\t${p.action.label}`);
       return;
     }
+    case "conversioni": {
+      const rows = await listActionTypes();
+      const chosen = new Set(config.rules.conversionActions);
+      console.log("Eventi registrati negli ultimi 30 giorni (✓ = conteggiato come conversione):\n");
+      for (const r of rows) console.log(`${chosen.has(r.type) ? "✓" : " "} ${String(r.count).padStart(7)}  ${r.type}`);
+      console.log("\nMetti in CONVERSION_ACTIONS quelli che per te sono un contatto vero.");
+      return;
+    }
     case "bot":
       return bot({ demo, schedule: false });
     case "run":
@@ -135,10 +145,13 @@ async function main() {
       console.log(`Uso:
   brief [--demo [--incident]] [--no-ai] [--no-send]
                                          genera il brief (e lo invia su Telegram se configurato)
+  conversioni                            mostra gli eventi presenti nell'account (per scegliere CONVERSION_ACTIONS)
   pending                                elenca le azioni in attesa di approvazione
   approve <id...> | reject <id...>       approva o ignora azioni da terminale
   bot [--demo] [--whoami]                bot Telegram: pulsanti Approva/Ignora, /brief, /azioni
-  run [--demo]                           bot + brief automatico ogni giorno alle BRIEF_HOUR`);
+  run [--demo]                           bot + brief automatico ogni giorno alle BRIEF_HOUR
+
+Aggiungi --client <nome> per usare la configurazione in clients/<nome>/ (es. --client blumm).`);
   }
 }
 
